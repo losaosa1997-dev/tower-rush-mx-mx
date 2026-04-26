@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Tower Rush, Ice Fishing y Rush Hour – Casino online en México. +500% BONUS, retiros rápidos.">
+    <meta name="theme-color" content="#080712">
+    <title>Tower Rush | +500% BONUS + 70 FREE SPINS</title>
+    <style>
+        :root {
+            --bg: #080712;
+            --card: #0f0d1f;
+            --card2: #111024;
+            --gold: #FFD700;
+            --gold2: #e6b800;
+            --pink: #ff2d95;
+            --cyan: #00e5ff;
+            --green: #00e676;
+            --red: #ff3d3d;
+            --radius: 18px;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image:
+                radial-gradient(ellipse at 30% 10%, #1a1030 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, #0d1a2d 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 80%, #1a0d20 0%, transparent 50%);
+        }
+        #particles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.4; }
+        .main {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 460px;
+            padding: 20px 16px 36px;
+            display: flex; flex-direction: column; align-items: center; gap: 20px;
+        }
+        .avatar-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .avatar-ring {
+            width: 96px; height: 96px; border-radius: 50%; padding: 3px;
+            background: conic-gradient(#FFD700, #ff2d95, #FFD700, #00e5ff, #FFD700, #ff2d95);
+            background-size: 200% 200%; animation: rotateRing 3s linear infinite;
+        }
+        @keyframes rotateRing { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #0a0a14; }
+        .nick {
+            font-size: 1.3rem; font-weight: 800; letter-spacing: 0.4px;
+            background: linear-gradient(135deg, #fff, #FFD700); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .badge {
+            background: #1a1a2e; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; color: var(--cyan);
+            border: 1px solid #2a2a40; display: inline-flex; align-items: center; gap: 4px; animation: glowPulse 2s infinite;
+        }
+        @keyframes glowPulse {
+            0%,100% { box-shadow:0 0 6px #00e5ff20; border-color:#2a2a40; }
+            50% { box-shadow:0 0 16px #00e5ff40; border-color:#00e5ff60; }
+        }
+        .balance-strip {
+            width: 100%; background: var(--card); border: 1px solid #2a2a3c; border-radius: var(--radius);
+            padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+            backdrop-filter: blur(4px); position: relative; overflow: hidden;
+        }
+        .balance-strip::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.08), transparent);
+            animation: sweep 2.8s ease-in-out infinite;
+        }
+        @keyframes sweep { 0% { left: -100%; } 100% { left: 100%; } }
+        .balance-amount {
+            font-size: 1.7rem; font-weight: 800; color: var(--gold);
+            text-shadow: 0 0 18px #FFD70050; position: relative; z-index: 1; transition: transform 0.2s;
+        }
+        .balance-amount.pop { animation: pop 0.4s ease; }
+        @keyframes pop { 0%{transform:scale(1)}40%{transform:scale(1.15);color:#fff}100%{transform:scale(1)} }
+        .offer {
+            width: 100%; background: var(--card); border: 1px solid #2a2a38; border-radius: var(--radius);
+            padding: 24px 16px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 8px 32px #00000040;
+        }
+        .offer::before {
+            content: ''; position: absolute; top: -1px; left: 15%; right: 15%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .offer h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .bonus {
+            display: inline-block; background: linear-gradient(135deg, #1a0d20, #1a1028);
+            border: 1.5px solid #FFD70050; border-radius: 16px; padding: 14px 24px; margin: 12px 0; animation: glowPulse 2s infinite;
+        }
+        .bonus span { font-size: 1.5rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 16px #FFD70060; }
+        .bonus small { display: block; font-size: 0.8rem; color: #e0c860; font-weight: 500; }
+        .cta {
+            display: block; width: 100%; max-width: 360px; margin: 0 auto; padding: 16px 24px;
+            font-size: 1.2rem; font-weight: 800; text-align: center; text-decoration: none;
+            color: #0a0a0f; background: var(--gold); border: none; border-radius: 30px; letter-spacing: 0.6px;
+            box-shadow: 0 6px 28px #FFD70040; transition: 0.15s; animation: pulseBtn 2s infinite; position: relative; z-index: 1;
+        }
+        .cta:active { transform: scale(0.95); }
+        @keyframes pulseBtn {
+            0%,100% { box-shadow: 0 6px 28px #FFD70040; transform: scale(1); }
+            50% { box-shadow: 0 8px 36px #FFD70060; transform: scale(1.03); }
+        }
+        .cta-outline {
+            background: transparent; color: var(--gold); border: 2px solid var(--gold);
+            box-shadow: 0 0 18px #FFD70020; animation: pulseOutline 2.5s infinite;
+        }
+        @keyframes pulseOutline {
+            0%,100% { box-shadow: 0 0 12px #FFD70015; border-color: #FFD70060; }
+            50% { box-shadow: 0 0 28px #FFD70035; border-color: #FFD700; }
+        }
+        .timer-box { width: 100%; text-align: center; }
+        .timer-label {
+            font-size: 0.75rem; color: #ff4d4d; text-transform: uppercase; font-weight: 700;
+            letter-spacing: 0.8px; animation: blink 1.2s infinite;
+        }
+        @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+        .timer {
+            display: flex; justify-content: center; gap: 6px; font-size: 2.1rem; font-weight: 900;
+            color: #fff; font-family: 'SF Mono', 'Cascadia Code', monospace;
+        }
+        .timer span {
+            background: #12122a; border: 1px solid #3a3a4a; border-radius: 10px;
+            padding: 6px 12px; min-width: 48px; text-align: center; color: var(--cyan); text-shadow: 0 0 14px #00e5ff60;
+        }
+        .promo-block {
+            width: 100%; background: var(--card2); border: 1px solid #FFD70040; border-radius: var(--radius);
+            padding: 12px 16px 16px; text-align: center; box-shadow: 0 0 24px #FFD70015; animation: promoGlow 2s ease-in-out infinite;
+        }
+        @keyframes promoGlow {
+            0%,100% { box-shadow: 0 0 18px #FFD70010; border-color: #FFD70030; }
+            50% { box-shadow: 0 0 30px #FFD70030; border-color: #FFD70060; }
+        }
+        .promo-block img { width: 100%; max-width: 280px; border-radius: 12px; margin-bottom: 10px; }
+        .promo-code {
+            font-size: 1.8rem; font-weight: 900; letter-spacing: 2px; color: var(--gold);
+            text-shadow: 0 0 20px #FFD70060, 0 0 40px #FFD70030; background: #0a0a14;
+            padding: 6px 20px; border-radius: 14px; display: inline-block; margin: 6px 0;
+        }
+        .promo-hint { font-size: 0.8rem; color: #ccc; margin-top: 4px; }
+        .games { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .game {
+            background: var(--card2); border: 1px solid #2a2a3c; border-radius: 14px;
+            padding: 16px 8px 14px; display: flex; flex-direction: column; align-items: center;
+            gap: 10px; transition: 0.2s;
+        }
+        .game:hover { border-color: #FFD70040; box-shadow: 0 0 18px #FFD70015; }
+        .game-icon {
+            width: 56px; height: 56px; border-radius: 50%; background: #1a1a2e;
+            display: flex; align-items: center; justify-content: center; border: 1.5px solid #3a3a4a; overflow: hidden;
+        }
+        .game-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .game-name { font-weight: 700; font-size: 0.85rem; color: #fff; }
+        .game-bonus-tag {
+            font-size: 0.7rem; font-weight: 600; color: var(--gold); background: #1a1420;
+            padding: 3px 8px; border-radius: 10px; border: 1px solid #FFD70030; letter-spacing: 0.2px;
+        }
+        .game-link {
+            text-decoration: none; font-weight: 800; font-size: 0.85rem; padding: 10px 18px;
+            border-radius: 20px; border: 2px solid var(--gold); color: var(--gold); background: transparent;
+            transition: 0.2s; letter-spacing: 0.4px; box-shadow: 0 0 12px #FFD70025;
+            animation: pulseGameBtn 2s infinite; width: 100%; text-align: center;
+        }
+        .game-link:active { background: #FFD70025; transform: scale(0.94); }
+        .game-link.primary-link {
+            background: var(--gold); color: #0a0a0f; border-color: var(--gold);
+            box-shadow: 0 0 18px #FFD70060; animation: pulsePrimaryGame 2.2s infinite;
+        }
+        @keyframes pulseGameBtn {
+            0%,100% { box-shadow: 0 0 10px #FFD70020; }
+            50% { box-shadow: 0 0 20px #FFD70045; }
+        }
+        @keyframes pulsePrimaryGame {
+            0%,100% { box-shadow: 0 0 14px #FFD70050; transform: scale(1); }
+            50% { box-shadow: 0 0 28px #FFD70080; transform: scale(1.04); }
+        }
+        .live {
+            width: 100%; background: var(--card2); border: 1px solid #2a2a3c; border-radius: 12px;
+            padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 0.85rem;
+        }
+        .live-dot {
+            width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+            box-shadow: 0 0 12px #00e67660; animation: dotPulse 1s infinite;
+        }
+        @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.7)} }
+        .live-text { flex:1; font-weight:500; transition: opacity 0.3s; }
+        .live-text strong { color: var(--green); }
+        .live-text .game-id { color: var(--gold); font-weight: 700; }
+        .withdrawals {
+            width: 100%; background: var(--card); border: 1px solid #2a2a3c; border-radius: 14px; padding: 14px 16px;
+        }
+        .withdrawals h3 { font-size: 0.75rem; color: #aaa; text-transform: uppercase; margin-bottom: 10px; }
+        .withdrawal-item {
+            display: flex; justify-content: space-between; font-size: 0.8rem; padding: 6px 8px;
+            background: #1a1a28; border-radius: 8px; margin-bottom: 6px; align-items: center;
+        }
+        .withdrawal-item .name { font-weight:600; color:#ddd; display:flex; align-items:center; gap:4px; }
+        .withdrawal-item .amount { color: var(--green); font-weight:700; text-shadow:0 0 8px #00e67640; }
+        .badge-check {
+            width: 13px; height: 13px; background: var(--cyan); border-radius:50%;
+            font-size:8px; line-height:13px; text-align:center; color:#000; font-weight:700;
+        }
+        .trust { display: flex; justify-content: center; gap: 14px; font-size: 0.7rem; color: #777; flex-wrap: wrap; }
+        .footer-note { font-size: 0.65rem; color: #555; text-align: center; }
+    </style>
+</head>
+<body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="falling-money" id="moneyRain" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+    <main class="main">
+        <div class="avatar-box">
+            <div class="avatar-ring">
+                <img src="https://i.ibb.co/S7rVR6Gx/IMG-6032.jpg" alt="Avatar" width="96" height="96" loading="eager">
+            </div>
+            <div class="nick">@tower_rush_mx</div>
+            <div class="badge">📍 México · 💬 DM para info</div>
+        </div>
+
+        <div class="balance-strip">
+            <span>💰 Saldo</span>
+            <span class="balance-amount" id="balance">$1,247.35</span>
+        </div>
+
+        <div class="offer">
+            <h2>🔥 Tower Rush está pagando</h2>
+            <p style="color:#b0b0b8; font-size:0.9rem;">+500% BONUS + 70 FREE SPINS</p>
+            <div class="bonus">
+                <span>+500% BONUS</span><br><small>+ 70 FREE SPINS</small>
+            </div>
+            <a href="https://lkiv.cc/f8359c" class="cta" id="ctaMain">🎰 JUGAR AHORA</a>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer-label">⏳ La oferta expira en</div>
+            <div class="timer" id="timer"><span id="min">14</span>:<span id="sec">59</span></div>
+        </div>
+
+        <div class="promo-block">
+            <img src="https://i.ibb.co/9HYdjg8d/IMG-6033.jpg" alt="Promo material">
+            <div class="promo-code">TWR2026</div>
+            <div class="promo-hint">⚡ Usa este código al depositar ⚡</div>
+        </div>
+
+        <div class="games">
+            <div class="game">
+                <div class="game-icon"><img src="https://i.ibb.co/TDJTZnR0/IMG-5749.png" alt="Tower Rush"></div>
+                <div class="game-name">TOWER RUSH</div>
+                <div class="game-bonus-tag">+500% + 70 FS</div>
+                <a href="https://lkiv.cc/f8359c" class="game-link primary-link">JUGAR</a>
+            </div>
+            <div class="game">
+                <div class="game-icon"><img src="https://i.ibb.co/1YYsKPLJ/IMG-6029.jpg" alt="Ice Fishing"></div>
+                <div class="game-name">ICE FISHING</div>
+                <div class="game-bonus-tag">+300% + 50 FS</div>
+                <a href="https://lkvn.cc/0ebfa5ee" class="game-link">JUGAR</a>
+            </div>
+            <div class="game">
+                <div class="game-icon"><img src="https://i.ibb.co/Sq3dqht/IMG-6030.jpg" alt="Rush Hour"></div>
+                <div class="game-name">RUSH HOUR</div>
+                <div class="game-bonus-tag">+200% + 100 FS</div>
+                <a href="https://lkvn.cc/7c50" class="game-link">JUGAR</a>
+            </div>
+        </div>
+
+        <div class="live" id="liveFeed">
+            <span class="live-dot"></span>
+            <span class="live-text" id="liveMsg"><strong>Carlos</strong> ganó <strong>$120</strong> en <span class="game-id">Tower Rush Game №245672</span></span>
+        </div>
+
+        <div class="withdrawals">
+            <h3>🏦 Retiros Recientes</h3>
+            <div id="withdrawalList">
+                <div class="withdrawal-item"><span class="name"><span class="badge-check">✓</span> Luis</span><span class="amount">$300</span><span style="font-size:0.7rem;color:#888;">hace unos segundos</span></div>
+                <div class="withdrawal-item"><span class="name"><span class="badge-check">✓</span> Ana</span><span class="amount">$185</span><span style="font-size:0.7rem;color:#888;">hace 1 min</span></div>
+                <div class="withdrawal-item"><span class="name"><span class="badge-check">✓</span> Diego</span><span class="amount">$520</span><span style="font-size:0.7rem;color:#888;">hace 2 min</span></div>
+            </div>
+        </div>
+
+        <a href="https://lkiv.cc/f8359c" class="cta cta-outline" id="ctaSec">🚀 RECLAMAR BONO AHORA</a>
+
+        <div class="trust">
+            <span>🔒 SSL Seguro</span>
+            <span>⚡ Retiros rápidos</span>
+            <span>✅ 100% Confiable</span>
+        </div>
+        <div class="footer-note">© 2026 Tower Rush MX · +18 Juega responsablemente</div>
+    </main>
+
+    <script>
+        (function(){
+            let bal = 1247.35;
+            const balEl = document.getElementById('balance');
+            setInterval(() => {
+                bal += Math.random() * 4.2 + 0.7;
+                balEl.textContent = '$' + bal.toLocaleString('en-US', {minimumFractionDigits:2});
+                balEl.classList.add('pop');
+                setTimeout(() => balEl.classList.remove('pop'), 400);
+            }, 4200);
+
+            let total = 15 * 60;
+            const cdKey = 'tr_cd';
+            let stored = sessionStorage.getItem(cdKey);
+            if(stored) total = Math.max(0, total - Math.floor((Date.now() - parseInt(stored))/1000));
+            sessionStorage.setItem(cdKey, Date.now());
+            const minEl = document.getElementById('min'), secEl = document.getElementById('sec');
+            function tick(){
+                if(total <= 0) total = 15 * 60;
+                let m = Math.floor(total/60).toString().padStart(2,'0');
+                let s = (total%60).toString().padStart(2,'0');
+                minEl.textContent = m; secEl.textContent = s;
+                total--;
+            }
+            tick();
+            setInterval(tick, 1000);
+
+            const msgs = [
+                {n:'Carlos',a:'$120', g:'Tower Rush'},{n:'Fernanda',a:'$85', g:'Ice Fishing'},
+                {n:'Alejandro',a:'$340', g:'Rush Hour'},{n:'Sofía',a:'$210', g:'Tower Rush'},
+                {n:'Ricardo',a:'$155', g:'Ice Fishing'},{n:'Valentina',a:'$95', g:'Rush Hour'},
+                {n:'Miguel',a:'$430', g:'Tower Rush'},{n:'Daniela',a:'$175', g:'Ice Fishing'}
+            ];
+            let idx = 0;
+            const liveMsg = document.getElementById('liveMsg');
+            setInterval(() => {
+                liveMsg.style.opacity = '0';
+                setTimeout(() => {
+                    let m = msgs[idx++ % msgs.length];
+                    let randomId = Math.floor(100000 + Math.random() * 900000);
+                    liveMsg.innerHTML = '<strong>'+m.n+'</strong> ganó <strong>'+m.a+'</strong> en <span class="game-id">'+m.g+' Game №'+randomId+'</span>';
+                    liveMsg.style.opacity = '1';
+                }, 300);
+            }, 3000);
+
+            const wData = [
+                {n:'Luis',a:'$300',t:'hace unos segundos'},{n:'Ana',a:'$185',t:'hace 1 min'},
+                {n:'Diego',a:'$520',t:'hace 2 min'},{n:'Gabriela',a:'$410',t:'hace 45 segundos'},
+                {n:'Pedro',a:'$275',t:'hace 1 min'},{n:'Camila',a:'$630',t:'hace 30 segundos'}
+            ];
+            let wIdx = 3;
+            const wContainer = document.getElementById('withdrawalList');
+            setInterval(() => {
+                let items = [wData[wIdx%6], wData[(wIdx+1)%6], wData[(wIdx+2)%6]];
+                wIdx++;
+                wContainer.style.opacity = '0';
+                setTimeout(() => {
+                    wContainer.innerHTML = items.map(w => 
+                        `<div class="withdrawal-item"><span class="name"><span class="badge-check">✓</span> ${w.n}</span><span class="amount">${w.a}</span><span style="font-size:0.7rem;color:#888;">${w.t}</span></div>`
+                    ).join('');
+                    wContainer.style.opacity = '1';
+                }, 300);
+            }, 5000);
+
+            const emojis = ['💸','💵','💰','💲','🪙','💎'];
+            const rain = document.getElementById('moneyRain');
+            function spawn(){
+                if(rain.children.length > 8) return;
+                let el = document.createElement('span');
+                el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                el.style.position = 'absolute'; el.style.left = Math.random()*95+'%';
+                el.style.top = '-40px'; el.style.fontSize = '24px'; el.style.opacity = '0.7';
+                el.style.animation = 'drop '+(3+Math.random()*5)+'s linear forwards';
+                rain.appendChild(el);
+                el.addEventListener('animationend', () => el.remove());
+            }
+            setInterval(spawn, 1000);
+
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            let w,h;
+            function resize(){ w=canvas.width=innerWidth; h=canvas.height=innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+            let pts = Array.from({length:35}, () => ({
+                x: Math.random()*w, y: Math.random()*h,
+                r: 0.7+Math.random()*1.5, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3,
+                hue: Math.random()<0.4 ? 48 : (Math.random()<0.5?330:186)
+            }));
+            function draw(){
+                ctx.clearRect(0,0,w,h);
+                pts.forEach(p => {
+                    p.x += p.vx; p.y += p.vy;
+                    if(p.x<0) p.x=w; if(p.x>w) p.x=0; if(p.y<0) p.y=h; if(p.y>h) p.y=0;
+                    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+                    ctx.fillStyle = `hsla(${p.hue},90%,55%,0.4)`; ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+
+            const style = document.createElement('style');
+            style.textContent = '@keyframes drop{0%{transform:translateY(-40px) rotate(0deg);opacity:0.8}100%{transform:translateY(105vh) rotate(360deg);opacity:0}}';
+            document.head.appendChild(style);
+        })();
+    </script>
+</body>
+</html>
